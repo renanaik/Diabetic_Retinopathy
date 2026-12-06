@@ -14,6 +14,7 @@ import {
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { formatDoctorName } from '../../utils/doctorName';
+import { ScanComparison } from '../../features/care/ScanComparison';
 
 interface PatientScreeningReport {
   id: string;
@@ -454,6 +455,7 @@ export const PatientProgress: React.FC = () => {
           </div>
         </div>
       )}
+      <ScanComparison />
     </div>
   );
 };

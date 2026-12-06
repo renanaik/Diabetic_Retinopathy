@@ -1,5 +1,7 @@
 # RetinaCare AI — Deep Learning Retinal Screening Platform
 
+> **New care features:** [Scan comparison, triage, referrals, appointments and reminders — review guide](docs/care-features.md).
+
 > **AI-Assisted Diabetic Retinopathy Detection, Clinical Verification, and Longitudinal Patient Care**
 
 RetinaCare AI is an enterprise-grade medical AI platform designed to detect, classify, and track **Diabetic Retinopathy (DR)** from digital retinal fundus photographs. By pairing **Deep Convolutional Neural Networks (EfficientNet-B4)** with a secure, multi-tenant clinical workflow, RetinaCare AI bridges the gap between automated artificial intelligence and real-world ophthalmic practice.

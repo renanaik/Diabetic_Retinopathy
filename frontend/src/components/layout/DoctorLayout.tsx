@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { cn } from '../../utils/cn';
 import { formatDoctorName } from '../../utils/doctorName';
+import { NotificationBell } from '../../features/care/NotificationBell';
 
 const navItems = [
   { to: '/doctor/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -12,6 +13,9 @@ const navItems = [
   { to: '/doctor/requests', label: 'Requests', icon: Inbox },
   { to: '/doctor/new-screening', label: 'New Screening', icon: PlusCircle },
   { to: '/doctor/results', label: 'Results & Reviews', icon: BarChart3 },
+  { to: '/doctor/triage', label: 'Triage Queue', icon: Inbox },
+  { to: '/doctor/progress', label: 'Scan Comparison', icon: BarChart3 },
+  { to: '/doctor/care', label: 'Care Coordination', icon: Users },
   { to: '/doctor/patient-history', label: 'Patient History', icon: History },
   { to: '/doctor/model', label: 'AI Model Specs', icon: Cpu },
   { to: '/doctor/profile', label: 'My Profile', icon: User },
@@ -69,6 +73,7 @@ export const DoctorLayout: React.FC = () => {
           ))}
         </nav>
 
+        <NotificationBell doctor />
         <div className="pt-4 border-t border-[var(--color-border)] mt-auto">
           <button
             onClick={logout}

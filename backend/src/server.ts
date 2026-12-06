@@ -22,6 +22,7 @@ import { ensureAllPatientsHaveIds } from './utils/patientId';
 import apiRouter from './routes/index';
 import { notFound } from './middleware/notFound';
 import { errorHandler } from './middleware/errorHandler';
+import { startCareReminderWorker } from './services/careReminders';
 
 // ─── Environment ──────────────────────────────────────────────────────────────
 
@@ -62,6 +63,7 @@ async function start(): Promise<void> {
 
   // Ensure all existing and new patients have permanent unique Patient IDs (RC-XXXXXX)
   await ensureAllPatientsHaveIds();
+  startCareReminderWorker();
 
   app.listen(PORT, () => {
     logger.info('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');

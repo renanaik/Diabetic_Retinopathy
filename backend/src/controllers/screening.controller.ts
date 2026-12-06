@@ -23,6 +23,8 @@ import DoctorPatientConnection from '../models/DoctorPatientConnection';
 import PatientProfile from '../models/PatientProfile';
 import { validateObjectId } from '../utils/validation';
 import { logger } from '../utils/logger';
+import { ScanCapture } from '../models/Care';
+import { imageMime } from '../services/careRules';
 
 const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://127.0.0.1:5002';
 const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
@@ -159,6 +161,15 @@ export async function createScreening(
     logger.info(
       `Screening created successfully: ID ${screening._id} | Prediction: ${pred.predictedLabel} (${pred.confidence * 100}%)`
     );
+
+    // Optional image archive is isolated from the existing screening transaction.
+    // Archive failures never turn a successfully saved screening into a failed request.
+    try {
+      const mimeType = imageMime(req.file.buffer);
+      if (mimeType) await ScanCapture.create({ screeningId: screening._id, bytes: req.file.buffer, mimeType });
+    } catch (archiveError: any) {
+      logger.warn(`Scan archive unavailable for screening ${screening._id}; screening result preserved:`, archiveError.message);
+    }
 
     // 7. Return structured response to doctor
     res.status(201).json({

@@ -10,7 +10,7 @@ export default defineConfig({
       // The browser sees a same-origin request (port 5173) so no
       // CORS preflight is involved; Vite forwards it server-side.
       '/api': {
-        target: 'http://localhost:5001',
+        target: process.env.API_PROXY_TARGET || 'http://localhost:5001',
         changeOrigin: true,
       },
     },

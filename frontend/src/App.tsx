@@ -58,6 +58,9 @@ import { AdminConnections }  from './pages/admin/AdminConnections';
 import { AdminScreenings }   from './pages/admin/AdminScreenings';
 import { AdminReports }      from './pages/admin/AdminReports';
 import { AdminSettings }     from './pages/admin/AdminSettings';
+import { CareWorkspace } from './features/care/CareWorkspace';
+import { TriageDashboard } from './features/care/TriageDashboard';
+import './features/care/care.css';
 
 function App() {
   return (
@@ -95,6 +98,7 @@ function App() {
                 <Route path="reports"    element={<PatientReports />} />
                 <Route path="reports/:reportId" element={<PatientReportDetail />} />
                 <Route path="progress"   element={<PatientProgress />} />
+                <Route path="care" element={<CareWorkspace />} />
                 <Route path="profile"    element={<PatientProfile />} />
                 <Route path="settings"   element={<PatientSettings />} />
                 {/* Phase 3: Doctor discovery & connection */}
@@ -148,6 +152,8 @@ function App() {
                 <Route path="new-screening"        element={<DoctorNewScreening />} />
                 <Route path="results"              element={<DoctorResults />} />
                 <Route path="progress"             element={<DoctorProgress />} />
+                <Route path="triage" element={<TriageDashboard />} />
+                <Route path="care" element={<CareWorkspace doctor />} />
                 <Route path="patient-history"      element={<DoctorPatientHistory />} />
                 <Route path="model"                element={<DoctorModel />} />
                 <Route path="settings"             element={<DoctorSettings />} />

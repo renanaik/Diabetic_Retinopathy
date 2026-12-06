@@ -4,11 +4,13 @@ import { Eye, LayoutDashboard, FileText, TrendingUp, User, Settings, Users, LogO
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { cn } from '../../utils/cn';
+import { NotificationBell } from '../../features/care/NotificationBell';
 
 const navItems = [
   { to: '/patient/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/patient/reports', label: 'Reports', icon: FileText },
   { to: '/patient/progress', label: 'Progress', icon: TrendingUp },
+  { to: '/patient/care', label: 'My Care Plan', icon: Users },
   { to: '/patient/doctors', label: 'Find Doctors', icon: Users },
   { to: '/patient/my-doctor', label: 'My Doctor', icon: User },
   { to: '/patient/profile', label: 'Profile', icon: User },
@@ -66,6 +68,7 @@ export const PatientLayout: React.FC = () => {
           ))}
         </nav>
 
+        <NotificationBell />
         <div className="pt-4 border-t border-[var(--color-border)] mt-auto">
           <button
             onClick={logout}

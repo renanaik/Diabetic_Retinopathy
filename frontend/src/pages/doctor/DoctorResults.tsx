@@ -16,6 +16,7 @@ import {
   Download,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   printStandaloneReport,
   downloadStandaloneReport,
@@ -92,6 +93,8 @@ const CLASS_LABELS: Record<number, string> = {
 };
 
 export const DoctorResults: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const focusedScreeningId = searchParams.get('screeningId');
   const { token } = useAuth();
   const [screenings, setScreenings] = useState<ScreeningItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -241,6 +244,7 @@ export const DoctorResults: React.FC = () => {
   };
 
   const filteredScreenings = screenings.filter((s) => {
+    if (focusedScreeningId && s.id !== focusedScreeningId) return false;
     if (filterStatus === 'all') return true;
     return s.status === filterStatus;
   });
@@ -281,6 +285,7 @@ export const DoctorResults: React.FC = () => {
         </div>
       </div>
 
+      {focusedScreeningId && <div className="care-note">Opened from your triage queue. <Link className="text-brand-600 underline" to="/doctor/results">Show all screenings</Link></div>}
       {/* Action feedback banner */}
       {actionMessage && (
         <div
@@ -571,7 +576,8 @@ export const DoctorResults: React.FC = () => {
                       )}
 
                       {isApproved && (
-                        <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+                        <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+                          <Link className="care-button secondary" to={`/doctor/care?patientId=${screening.patientId}&screeningId=${screening.id}`}>Plan follow-up / referral</Link>
                           <button
                             onClick={() => handleDownloadStandalone(screening)}
                             className="btn btn-secondary btn-sm inline-flex items-center gap-1.5 text-xs py-1 px-2.5"

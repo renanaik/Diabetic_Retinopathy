@@ -21,6 +21,7 @@ import mlRouter from './ml';
 import screeningRouter from './screenings';
 import patientRouter from './patient';
 import doctorRouter from './doctor';
+import careRouter from './care';
 
 const router = Router();
 
@@ -45,6 +46,7 @@ router.use('/patient', patientRouter);
 
 // ── Doctor Profile ────────────────────────────────────────────────────────────
 router.use('/doctor', doctorRouter);
+router.use('/care', careRouter);
 
 // ── Future phases ─────────────────────────────────────────────────────────────
 // router.use('/users',       usersRouter);

@@ -1,12 +1,11 @@
 import React from 'react';
+import { ScanComparison } from '../../features/care/ScanComparison';
 
 export const DoctorProgress: React.FC = () => {
   return (
-    <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold text-[var(--color-text)]">Patient Progression Charts</h1>
-      <div className="card p-6">
-        <p className="text-sm text-[var(--color-text-muted)]">Select a patient to inspect their longitudinal retinopathy trajectory.</p>
-      </div>
+    <div className="care-workspace">
+      <header className="care-hero"><div><p className="care-eyebrow">Clinical workspace / patient history</p><h1>A clearer view across visits.</h1><p>Compare archived fundus images, record eye laterality, and inspect reviewed findings together.</p></div></header>
+      <ScanComparison doctor />
     </div>
   );
 };

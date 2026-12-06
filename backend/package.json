@@ -15,6 +15,7 @@
     "test:5f": "ts-node src/scripts/testPhase5F.ts",
     "test:5g": "ts-node src/scripts/testPhase5G.ts",
     "test:5h": "ts-node src/scripts/testPhase5H.ts",
+    "test:care": "ts-node src/scripts/testCare.ts",
     "ml:start": "ml_service/venv/bin/python ml_service/app.py"
   },
   "dependencies": {
@@ -36,6 +37,7 @@
     "@types/node": "^22.5.0",
     "axios": "^1.19.0",
     "form-data": "^4.0.6",
+    "mongodb-memory-server": "^11.4.0",
     "nodemon": "^3.1.4",
     "ts-node": "^10.9.2",
     "typescript": "^5.5.4"
